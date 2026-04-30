@@ -3,68 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anime.Archive | Encyclopedia</title>
+    <title>Anime Index // Premium</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for that high-end look -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&family=Space+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="cursor-follower"></div>
+    <div class="glow-bg"></div>
 
-    <header>
-        <nav>
-            <div class="logo">ANIME.INDEX</div>
-            <ul>
-                <li>Archive</li>
-                <li>Characters</li>
-                <li>Studio</li>
-            </ul>
-        </nav>
-    </header>
+    <nav>
+        <div class="logo">A<span>.</span>INDEX</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search the archive...">
+        </div>
+        <div class="nav-links">
+            <a href="#">Featured</a>
+            <a href="#">Popular</a>
+        </div>
+    </nav>
 
     <main class="bento-grid">
-        <!-- Main Featured Tile -->
-        <article class="tile large hero-tile">
-            <div class="overlay"></div>
+        <!-- Main Hero Tile -->
+        <article class="tile large hero">
+            <div class="badge">Trending Now</div>
             <div class="content">
-                <span class="tag">Featured Series</span>
-                <h1>Jujutsu Kaisen</h1>
-                <p>A world where cursed energy fuels the shadows, and sorcerers are the only line of defense.</p>
+                <h1>JUJUTSU<br>KAISEN</h1>
+                <p>Domain Expansion: Infinite Archive.</p>
+                <button class="btn-main">View Details</button>
             </div>
         </article>
 
-        <!-- Secondary Tiles -->
-        <article class="tile medium">
+        <!-- Dynamic Glow Tile -->
+        <article class="tile small accent-glow">
             <div class="content">
-                <span class="tag">Top Rated</span>
-                <h3>Hunter x Hunter</h3>
+                <span class="mono">STATUS</span>
+                <h3>SEASON 3<br>CONFIRMED</h3>
             </div>
         </article>
 
-        <article class="tile small stats">
+        <!-- Character Highlight -->
+        <article class="tile tall character-spotlight">
             <div class="content">
-                <span class="number">9.12</span>
-                <p>Global Score</p>
+                <span class="mono">LEGENDARY</span>
+                <h3>TOJI<br>FUSHIGURO</h3>
             </div>
         </article>
 
-        <article class="tile small character-card">
+        <!-- Stats Tile -->
+        <article class="tile small stats-card">
             <div class="content">
-                <span class="tag">Top Character</span>
-                <h3>Toji Fushiguro</h3>
+                <h2 class="gradient-text">9.8</h2>
+                <p>Production Rating</p>
             </div>
         </article>
 
-        <article class="tile wide glass">
+        <!-- Wide Tech Tile -->
+        <article class="tile wide glass-blur">
             <div class="content">
-                <span class="tag">Latest Updates</span>
-                <p>New episodes streaming every Thursday at 12:00 PM JST.</p>
+                <div class="flex-row">
+                    <div>
+                        <h3>LATEST CHAPTERS</h3>
+                        <p>Weekly updates from Tokyo.</p>
+                    </div>
+                    <div class="live-indicator">LIVE</div>
+                </div>
             </div>
         </article>
 
-        <article class="tile tall anime-card">
+        <!-- Genre Tile -->
+        <article class="tile small genre-card">
             <div class="content">
-                <span class="tag">Classic</span>
-                <h3>Neon Genesis</h3>
+                <span class="mono">GENRE</span>
+                <h3>SHONEN</h3>
             </div>
         </article>
     </main>
