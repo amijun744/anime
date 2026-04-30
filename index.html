@@ -3,82 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anime Index // Premium</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts for that high-end look -->
+    <title>Anime Index // Premium Archive</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050506;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --accent: #3b82f6;
+            --accent-alt: #9333ea;
+            --border: rgba(255, 255, 255, 0.08);
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Hide default cursor for custom one */
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease, background 0.3s ease;
+        }
+
+        .cursor-blur {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(40px);
+            transform: translate(-50%, -50%);
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        .search-box input {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            width: 250px;
+            outline: none;
+            transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input:focus { border-color: var(--accent); width: 350px; }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 240px);
+            gap: 1.5rem;
+            padding: 0 5% 5% 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .tile {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: border 0.3s ease;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(20px);
+        }
+
+        .tile:hover { border-color: rgba(255, 255, 255, 0.2); }
+
+        /* Sizing */
+        .large { grid-column: span 2; grid-row: span 2; }
+        .tall { grid-row: span 2; }
+        .wide { grid-column: span 2; }
+
+        /* Tile Content */
+        .hero {
+            background-image: linear-gradient(to right, rgba(0,0,0,0.8), transparent), 
+                              url('https://images.alphacoders.com/132/1327145.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 { font-size: 4rem; font-weight: 800; line-height: 0.9; transform: translateZ(50px); }
+        h3 { font-size: 1.5rem; font-weight: 700; transform: translateZ(30px); }
+        
+        .mono { 
+            font-family: 'Space Mono', monospace; 
+            font-size: 0.7rem; 
+            color: var(--accent); 
+            letter-spacing: 2px; 
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--accent), var(--accent-alt));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 5rem;
+            font-weight: 800;
+        }
+
+        .btn-main {
+            background: white;
+            color: black;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            width: fit-content;
+            transform: translateZ(40px);
+        }
+
+        .character-spotlight {
+            background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://i.pinimg.com/736x/8a/0f/5e/8a0f5e136365f5a894084f3f01c0c538.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+            .large, .wide, .tall { grid-column: span 2; }
+            .cursor, .cursor-blur { display: none; }
+            * { cursor: auto; }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="glow-bg"></div>
+    <div class="cursor"></div>
+    <div class="cursor-blur"></div>
 
     <nav>
         <div class="logo">A<span>.</span>INDEX</div>
         <div class="search-box">
-            <input type="text" placeholder="Search the archive...">
-        </div>
-        <div class="nav-links">
-            <a href="#">Featured</a>
-            <a href="#">Popular</a>
+            <input type="text" placeholder="Search archive...">
         </div>
     </nav>
 
     <main class="bento-grid">
-        <!-- Main Hero Tile -->
         <article class="tile large hero">
-            <div class="badge">Trending Now</div>
-            <div class="content">
-                <h1>JUJUTSU<br>KAISEN</h1>
-                <p>Domain Expansion: Infinite Archive.</p>
-                <button class="btn-main">View Details</button>
-            </div>
+            <span class="mono">FEATURED ARC</span>
+            <h1>SHIBUYA<br>INCIDENT</h1>
+            <button class="btn-main">Explore Archive</button>
         </article>
 
-        <!-- Dynamic Glow Tile -->
-        <article class="tile small accent-glow">
-            <div class="content">
-                <span class="mono">STATUS</span>
-                <h3>SEASON 3<br>CONFIRMED</h3>
-            </div>
+        <article class="tile small">
+            <span class="mono">DATABASE</span>
+            <h3>14,200+<br>ENTRIES</h3>
         </article>
 
-        <!-- Character Highlight -->
         <article class="tile tall character-spotlight">
-            <div class="content">
-                <span class="mono">LEGENDARY</span>
-                <h3>TOJI<br>FUSHIGURO</h3>
-            </div>
+            <span class="mono">SORCERER</span>
+            <h3>TOJI<br>FUSHIGURO</h3>
         </article>
 
-        <!-- Stats Tile -->
-        <article class="tile small stats-card">
-            <div class="content">
-                <h2 class="gradient-text">9.8</h2>
-                <p>Production Rating</p>
-            </div>
+        <article class="tile small">
+            <h2 class="gradient-text">9.9</h2>
+            <span class="mono">RATING</span>
         </article>
 
-        <!-- Wide Tech Tile -->
-        <article class="tile wide glass-blur">
-            <div class="content">
-                <div class="flex-row">
-                    <div>
-                        <h3>LATEST CHAPTERS</h3>
-                        <p>Weekly updates from Tokyo.</p>
-                    </div>
-                    <div class="live-indicator">LIVE</div>
-                </div>
-            </div>
+        <article class="tile wide">
+            <span class="mono">NEWS FEED</span>
+            <h3>MAPPA STUDIOS ANNOUNCES NEW SEASON</h3>
         </article>
 
-        <!-- Genre Tile -->
-        <article class="tile small genre-card">
-            <div class="content">
-                <span class="mono">GENRE</span>
-                <h3>SHONEN</h3>
-            </div>
+        <article class="tile small">
+            <span class="mono">GENRE</span>
+            <h3>DARK<br>FANTASY</h3>
         </article>
     </main>
 
+    <script>
+        // 1. Custom Cursor Logic
+        const cursor = document.querySelector('.cursor');
+        const blur = document.querySelector('.cursor-blur');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            blur.style.left = e.clientX + 'px';
+            blur.style.top = e.clientY + 'px';
+        });
+
+        // 2. 3D Tilt Effect Logic
+        const tiles = document.querySelectorAll('.tile');
+
+        tiles.forEach(tile => {
+            tile.addEventListener('mousemove', (e) => {
+                const rect = tile.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                tile.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            tile.addEventListener('mouseleave', () => {
+                tile.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // Cursor scaling on hover
+        tiles.forEach(tile => {
+            tile.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(4)';
+                cursor.style.background = 'rgba(255,255,255,0.1)';
+            });
+            tile.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.background = 'transparent';
+            });
+        });
+    </script>
 </body>
 </html>
